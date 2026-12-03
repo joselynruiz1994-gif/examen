@@ -1,0 +1,65 @@
+
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Registro de Curso</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <form #formulario="ngForm" (ngSubmit)="guardarCurso(formulario)">
+
+    <ion-item>
+      <ion-label position="stacked">Nombre del curso</ion-label>
+      <ion-input
+        type="text"
+        name="nombre"
+        [(ngModel)]="curso.nombre"
+        required
+        minlength="5">
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Instructor</ion-label>
+      <ion-input
+        type="text"
+        name="instructor"
+        [(ngModel)]="curso.instructor"
+        required>
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Duración en horas</ion-label>
+      <ion-input
+        type="number"
+        name="duracion"
+        [(ngModel)]="curso.duracion"
+        required
+        min="5.01">
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Cupos disponibles</ion-label>
+      <ion-input
+        type="number"
+        name="cupos"
+        [(ngModel)]="curso.cupos"
+        required
+        min="1"
+        step="1">
+      </ion-input>
+    </ion-item>
+
+    <ion-button
+      expand="block"
+      type="submit"
+      [disabled]="formulario.invalid || !duracionValida() || !cuposValidos()">
+      Guardar
+    </ion-button>
+
+  </form>
+
+</ion-content>
